@@ -1,0 +1,20 @@
+services:
+  meridian:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: meridian-server
+    restart: unless-stopped
+    # Use host network if GitLab runs on 127.0.0.1 on the same host;
+    # otherwise comment out network_mode and uncomment ports.
+    network_mode: host
+    # ports:
+    #   - "8765:8765"
+    env_file:
+      - ../server/.env
+    volumes:
+      - ../server/repos.yaml:/app/repos.yaml:ro
+      - meridian_data:/app/data
+
+volumes:
+  meridian_data:

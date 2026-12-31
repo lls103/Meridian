@@ -1,0 +1,21 @@
+# Rust build artifacts
+/server/target/
+target/
+
+# Local runtime secrets & data (never commit)
+.env
+*.env
+!.env.example
+repos.yaml
+data/
+*.db
+*.db-shm
+*.db-wal
+*.lock
+!Cargo.lock
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

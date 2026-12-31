@@ -1,0 +1,19 @@
+[Unit]
+Description=Meridian Multi-Agent Knowledge Base MCP Gateway (Rust)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/apps/meridian/server
+EnvironmentFile=/opt/apps/meridian/server/.env
+Environment=RUST_LOG=info
+ExecStart=/opt/apps/meridian/server/target/release/kb-mcp-rs --config /opt/apps/meridian/server/repos.yaml --transport http
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

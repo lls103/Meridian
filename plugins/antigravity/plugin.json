@@ -1,0 +1,12 @@
+{
+  "name": "meridian",
+  "displayName": "Meridian",
+  "version": "0.2.0",
+  "description": "Meridian（经纬枢）· Multi-Agent shared memory companion for GitLab-backed kb-mcp-rs: automatic SessionStart workspace briefings and on-demand recording/handoff skills.",
+  "repository": "https://github.com/lls103/Meridian",
+  "suggestedPrompts": [
+    "拉取当前工作区的跨 Agent 知识库简报并检查待办",
+    "把本次对话的核心决策与排查过程沉淀到知识库",
+    "整理并蒸馏当前项目过长的知识库记录"
+  ]
+}

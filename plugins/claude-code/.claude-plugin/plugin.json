@@ -1,0 +1,10 @@
+{
+  "name": "meridian",
+  "version": "0.2.0",
+  "description": "Meridian（经纬枢）· 跨 Agent 共享知识库客户端插件：SessionStart 自动简报预热、PreCompact 提醒与 kb-record / kb-handoff 按需技能",
+  "author": {
+    "name": "lls103",
+    "url": "https://github.com/lls103/Meridian"
+  },
+  "repository": "https://github.com/lls103/Meridian"
+}

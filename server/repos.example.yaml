@@ -1,0 +1,24 @@
+# Meridian Multi-Repository Routing Configuration
+# Copy to repos.yaml and customize your GitLab/Git repository details.
+
+default_repo: personal
+sync_ttl_seconds: 30
+
+repos:
+  personal:
+    description: "Cross-agent shared personal knowledge & memory repository"
+    # Use http://127.0.0.1/<group>/<repo>.git if deployed on the same host as GitLab
+    git_url: "http://127.0.0.1/agent-memory/personal.git"
+    gitlab_api_base: "http://127.0.0.1/api/v4"
+    gitlab_project_path: "agent-memory/personal"
+    default_branch: "main"
+    # direct: validate & push to main (sensitive payloads / conflicts auto-fallback to MR)
+    # mr: always create a GitLab Merge Request
+    # read_only: disallow all writes
+    write_mode: "direct"
+    gitlab_token_env: "KB_GITLAB_TOKEN_PERSONAL"
+    agents:
+      antigravity: "write"
+      codex: "write"
+      claude-code: "write"
+      # viewer: "read"

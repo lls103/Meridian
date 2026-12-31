@@ -1,0 +1,13 @@
+{
+  "name": "meridian",
+  "owner": {
+    "name": "lls103",
+    "url": "https://github.com/lls103/Meridian"
+  },
+  "plugins": [
+    {
+      "name": "meridian",
+      "source": "./plugins/claude-code"
+    }
+  ]
+}

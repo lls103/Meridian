@@ -1,0 +1,12 @@
+{
+  "meridian-session-brief": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 \"${PLUGIN_ROOT:-$HOME/.gemini/config/plugins/meridian}/bin/meridian_hook.py\" agy-session-start",
+        "timeout": 4
+      }
+    ]
+  }
+}
