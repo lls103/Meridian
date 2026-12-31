@@ -2,6 +2,7 @@
   "name": "meridian",
   "displayName": "Meridian",
   "version": "0.2.0",
+  "logo": "assets/logo.svg",
   "description": "Meridian（经纬枢）· Multi-Agent shared memory companion for GitLab-backed kb-mcp-rs: automatic SessionStart workspace briefings and on-demand recording/handoff skills.",
   "repository": "https://github.com/lls103/Meridian",
   "suggestedPrompts": [

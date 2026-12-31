@@ -1,4 +1,8 @@
-# Meridian（经纬枢）
+<p align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="Meridian Logo" />
+</p>
+
+<h1 align="center">Meridian（经纬枢）</h1>
 
 > **跨 Agent 共享记忆与知识库中枢**：以私有 GitLab / Git 仓库为单一事实源，采用纯 Rust 高性能 MCP 网关 + 客户端薄插件自动预热架构，打通 **Antigravity、Claude Code、Codex CLI** 之间的项目上下文、架构决策与工作交接。
 
