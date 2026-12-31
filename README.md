@@ -4,7 +4,7 @@
 
 <h1 align="center">Meridian（经纬枢）</h1>
 
-> **跨 Agent 共享记忆与知识库中枢**：以私有 GitLab / Git 仓库为单一事实源，采用纯 Rust 高性能 MCP 网关 + 客户端薄插件自动预热架构，打通 **Antigravity、Claude Code、Codex CLI** 之间的项目上下文、架构决策与工作交接。
+> **跨 Agent 共享记忆与知识库中枢**：本项目基于并衍生优化自 [EricFeng9/whoami](https://github.com/EricFeng9/whoami) 的 Git + Markdown 知识库理念，以私有 GitLab / Git 仓库为单一事实源，采用纯 Rust 高性能 MCP 网关 + 客户端薄插件自动预热架构，打通 **Antigravity、Claude Code、Codex CLI** 之间的项目上下文、架构决策与工作交接。
 
 ---
 
@@ -208,6 +208,15 @@ Meridian/
 - `MERIDIAN_MAX_BRIEF_CHARS`：自动注入简报字符上限（默认 `1200`）
 - `MERIDIAN_HTTP_TIMEOUT`：Hook 请求超时秒数（默认 `1.5`）
 - `MERIDIAN_USE_PROXY`：设为 `1` 时跟随系统 HTTP 代理（默认绕过本地代理直连局域网 / Tailscale）
+
+## 致谢与渊源（Acknowledgments）
+
+本项目的设计思想**基于并衍生优化自 [`EricFeng9/whoami`](https://github.com/EricFeng9/whoami)**（其提出的纯 Markdown + Git 单一事实源、扁平 `events/`、双向 `indexes/` 与 `todo`/`done` 互斥校验等范式极具启发）。在此基础上，Meridian 面向多智能体协同与低 Token 高性能场景进行了独立重写与架构演进：
+
+- **从单机规则驱动 → 私有 GitLab + 纯 Rust MCP 网关**：多端（Antigravity / Claude Code / Codex）共享同一份服务端与索引，客户端零私钥落盘。
+- **多 Agent 归因与工作区自动汇集**：引入独立 Bearer Token 身份归因、`indexes/workspaces/<workspace>.md` 自动汇集与 `mode="append"` / `expected_revision` 并发护栏。
+- **性能与 Token 效率升级**：内置 SQLite WAL 零锁读池 + SWR 后台刷新、按 `##` 小节多词 FTS5 + BM25 排序、L0/L1/L2 渐进读取、`kb_brief` 一键简报与客户端 `SessionStart` 自动预热薄插件。
+- **独立实现声明**：本仓库所有服务端、校验器、脚本与文档代码均为从零独立编写实现，未直接拷贝上游代码，以 MIT 协议开源。
 
 ## License
 

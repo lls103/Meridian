@@ -1,6 +1,6 @@
 # Meridian 架构设计
 
-Meridian 的核心设计遵循两条第一性原理：
+Meridian 在设计理念上**基于并衍生优化自 [`EricFeng9/whoami`](https://github.com/EricFeng9/whoami)**，将单机 Git + Markdown 知识库范式扩展为面向多智能体协同的高性能服务端与客户端薄插件体系，核心遵循两条第一性原理：
 1. **Git + Markdown 作为唯一事实源**：人可读、可 diff、可回滚、可 CI 校验，不依赖重型外部图数据库或黑盒云存储。
 2. **服务端厚内核（MCP） + 客户端薄外衣（Plugin）**：跨 Agent 互通靠开放的 Streamable HTTP MCP 协议，主动预热与工作流封装靠极薄的客户端插件 Hook / Skill。
 
