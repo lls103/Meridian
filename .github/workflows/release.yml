@@ -1,0 +1,117 @@
+name: Release Meridian
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-server:
+    name: Build Server (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x86_64
+          - os: macos-latest
+            target: macos-arm64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust test suite
+        working-directory: server
+        run: cargo test
+
+      - name: Build release binary
+        working-directory: server
+        run: cargo build --release
+
+      - name: Package server archive
+        run: |
+          mkdir -p stage/meridian-server-${{ matrix.target }}
+          cp server/target/release/kb-mcp-rs stage/meridian-server-${{ matrix.target }}/meridian-server
+          cp server/repos.example.yaml server/.env.example stage/meridian-server-${{ matrix.target }}/
+          chmod +x stage/meridian-server-${{ matrix.target }}/meridian-server
+          tar -czf meridian-server-${{ matrix.target }}.tar.gz -C stage meridian-server-${{ matrix.target }}
+
+      - name: Upload server artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-${{ matrix.target }}
+          path: meridian-server-${{ matrix.target }}.tar.gz
+
+  package-plugins:
+    name: Package Plugins & Template
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate kb-template
+        run: python3 -B kb-template/tools/check_indexes.py kb-template
+
+      - name: Package client plugins and template
+        run: |
+          tar -czf meridian-plugin-antigravity.tar.gz -C plugins antigravity
+          tar -czf meridian-plugin-claude-code.tar.gz .claude-plugin/marketplace.json plugins/claude-code
+          tar -czf meridian-kb-template.tar.gz kb-template
+
+      - name: Upload plugin artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: plugins-and-template
+          path: |
+            meridian-plugin-antigravity.tar.gz
+            meridian-plugin-claude-code.tar.gz
+            meridian-kb-template.tar.gz
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-server, package-plugins]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cat > release_notes.md <<'EOF'
+          ## Meridian（经纬枢）${TAG}
+
+          跨 Agent 共享记忆与知识库中枢（基于并衍生优化自 [EricFeng9/whoami](https://github.com/EricFeng9/whoami)）。
+
+          ### 发行包说明
+          - `meridian-server-linux-x86_64.tar.gz`：Linux x86_64 单二进制服务端（内嵌 SQLite FTS5 + rustls，零外部依赖）
+          - `meridian-server-macos-arm64.tar.gz`：macOS Apple Silicon 单二进制服务端
+          - `meridian-plugin-antigravity.tar.gz`：Antigravity 客户端自包含插件（`SessionStart` 预热 + `kb-record` / `kb-handoff`）
+          - `meridian-plugin-claude-code.tar.gz`：Claude Code 本地插件包（也可直接通过 `claude plugin marketplace add https://github.com/lls103/Meridian.git` 安装）
+          - `meridian-kb-template.tar.gz`：私有 GitLab / Git 知识库初始化模板（含零依赖 CI 校验器）
+          EOF
+          sed -i "s/\${TAG}/$TAG/g" release_notes.md
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.tar.gz --clobber
+          else
+            gh release create "$TAG" dist/*.tar.gz \
+              --title "Meridian $TAG" \
+              --notes-file release_notes.md \
+              --latest
+          fi

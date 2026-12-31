@@ -82,9 +82,21 @@ git push -u origin main
 
 ---
 
-### 第二步：部署 Meridian 服务端（二选一）
+### 第二步：部署 Meridian 服务端（三选一）
 
-#### 方式 A：Linux / macOS 裸机一键编译（推荐，内存仅 ~23 MB）
+#### 方式 A：直接下载预编译单二进制（最快，免装 Rust）
+
+前往 [GitHub Releases](https://github.com/lls103/Meridian/releases) 下载对应平台的 `meridian-server-linux-x86_64.tar.gz` 或 `meridian-server-macos-arm64.tar.gz`，解压后配置 `repos.yaml` 与 `.env` 即可直接运行：
+
+```bash
+tar -xzf meridian-server-linux-x86_64.tar.gz && cd meridian-server-linux-x86_64
+cp repos.example.yaml repos.yaml && cp .env.example .env && chmod 600 .env
+# 编辑 repos.yaml 与 .env 后启动
+set -a && source .env && set +a
+./meridian-server --config ./repos.yaml --transport http
+```
+
+#### 方式 B：Linux / macOS 源码一键编译（内存仅 ~23 MB）
 
 ```bash
 cd Meridian
@@ -100,7 +112,7 @@ set -a && source server/.env && set +a
 
 如需作为常驻系统服务，参考 [deploy/meridian.service](deploy/meridian.service) 和完整指南 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
-#### 方式 B：Docker Compose 一键部署
+#### 方式 C：Docker Compose 一键部署
 
 ```bash
 cp server/repos.example.yaml server/repos.yaml
@@ -113,7 +125,7 @@ docker compose -f deploy/docker-compose.yml up -d --build
 
 ```bash
 curl -sS --noproxy '*' http://<SERVER_HOST>:8765/health
-# {"default_repo":"personal","engine":"rust","repos":["personal"],"status":"ok","version":"0.2.0"}
+# {"default_repo":"personal","engine":"rust","repos":["personal"],"status":"ok","version":"0.1.0"}
 ```
 
 ---
